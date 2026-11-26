@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONTRA — Angola</title>
+<meta name="description" content="MONTRA — Uma montra. Milhares de possibilidades.">
+<style>
+:root{--ink:#10243b;--gold:#e7b65b;--paper:#f4f6f8;--white:#fff;--muted:#657487;--line:#e1e7ed;--blue:#0c3154}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2}
+.brand{font-size:22px;font-weight:900;letter-spacing:.04em}.brand span{color:var(--gold)}
+nav{display:flex;gap:8px}button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:white}button.secondary{background:#edf2f6;color:var(--ink)}button.gold{background:var(--gold);color:#18283a}
+main{max-width:1000px;margin:auto;padding:18px}.hero{background:linear-gradient(135deg,#0c3154,#173c5d);color:#fff;border-radius:22px;padding:32px 22px;margin:12px 0 22px}
+.hero small{color:#f3ca77;font-weight:800;letter-spacing:.14em}.hero h1{font-size:clamp(28px,6vw,48px);line-height:1.08;margin:10px 0}.hero p{font-size:17px;color:#d8e5ef;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}.card h2{margin:0 0 10px;font-size:20px}.muted{color:var(--muted);font-size:14px}
+.auth{max-width:520px;margin:18px auto;background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px #10243b0a}
+label{display:block;margin:12px 0 6px;font-weight:700;font-size:14px}input,select{width:100%;padding:13px;border:1px solid #cbd6df;border-radius:10px;font:inherit;background:white}form button{width:100%;margin-top:16px}
+.notice{padding:12px;border-radius:12px;background:#fff6dd;color:#654800;font-size:14px;margin:12px 0;display:none}.success{background:#e6f6ed;color:#155a35}.error{background:#ffe9e9;color:#7d2020}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:14px}footer strong{color:var(--ink)}
+#feed{margin-top:14px}.post{padding:16px;background:white;border-radius:16px;border:1px solid var(--line);margin-bottom:12px}
+.hidden{display:none!important}
+@media(max-width:540px){header{flex-wrap:wrap;gap:12px}nav button{padding:10px;font-size:13px}.hero{padding:26px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MONTRA<span>.</span></div>
+  <nav><button class="secondary" id="loginNav">Entrar</button><button class="gold" id="signupNav">Criar conta</button></nav>
+</header>
+<main>
+<section class="hero">
+  <small>LOBITO • BENGUELA • ANGOLA</small>
+  <h1>O teu negócio merece ser visto.</h1>
+  <p>Uma montra. Milhares de possibilidades. Descobre pessoas, produtos, serviços e oportunidades da tua comunidade.</p>
+  <button class="gold" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Explorar a MONTRA</button>
+</section>
+<section class="grid" id="market">
+  <article class="card"><h2>🛍️ Mercado</h2><p class="muted">Produtos, serviços e negócios locais.</p></article>
+  <article class="card"><h2>🎬 Vídeos</h2><p class="muted">Conteúdos curtos da comunidade.</p></article>
+  <article class="card"><h2>💬 Mensagens</h2><p class="muted">Conversas entre membros (em desenvolvimento).</p></article>
+  <article class="card"><h2>📍 Pulso Local</h2><p class="muted">O que se passa na tua cidade.</p></article>
+</section>
+<section class="auth hidden" id="authPanel">
+  <h2 id="formTitle">Criar conta</h2>
+  <p class="muted" id="formDesc">Junta-te à MONTRA.</p>
+  <div class="notice" id="notice"></div>
+  <form id="authForm">
+    <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
+    <label for="password">Senha</label><input id="password" type="password" minlength="6" autocomplete="new-password" required>
+    <div id="accountTypeWrap">
+      <label for="accountType">Tipo de conta</label>
+      <select id="accountType"><option value="normal">Normal (pessoal)</option><option value="empreendedor">Empreendedor</option><option value="empresarial">Empresarial</option></select>
+    </div>
+    <button id="submitBtn" type="submit">Criar conta</button>
+  </form>
+  <p class="muted" id="switchText">Já tens conta? <a href="#" id="switchMode">Entrar</a></p>
+  <p class="muted">Este formulário só cria contas quando a ligação ao Supabase está configurada corretamente.</p>
+</section>
+<section class="card hidden" id="signedPanel">
+<h2 id="signedHeading">Sessão</h2><p id="signedEmail"></p><p class="muted" id="signedInfo"></p><button class="secondary" id="logoutBtn">Terminar sessão</button>
+</section>
+<section class="card hidden" id="callbackPanel"><h2>Confirmação de e-mail</h2><div class="notice" id="callbackNotice"></div></section>
+<section id="feed">
+<div class="post"><strong>Bem-vindo à MONTRA</strong><p class="muted">O espaço digital para descobrir e dar visibilidade aos negócios e iniciativas locais.</p></div>
+</section>
+</main>
+<footer>MONTRA por <strong>NUNDAGEM</strong> · Do propósito à realização</footer>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/* Configure these two public client values in this file.
+   Never paste service_role or secret keys into browser code. */
+const SUPABASE_URL = "COLOCA_AQUI_URL_DO_SUPABASE";
+const SUPABASE_ANON_KEY = "COLOCA_AQUI_CHAVE_PUBLICA_ANON";
+
+const supabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("COLOCA_AQUI") && !SUPABASE_ANON_KEY.includes("COLOCA_AQUI");
+const supabase = supabaseReady ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const panel=document.getElementById("authPanel"),form=document.getElementById("authForm"),notice=document.getElementById("notice");
+const title=document.getElementById("formTitle"),desc=document.getElementById("formDesc"),submit=document.getElementById("submitBtn");
+const typeWrap=document.getElementById("accountTypeWrap"),switchText=document.getElementById("switchText");
+const signedPanel=document.getElementById("signedPanel"),callbackPanel=document.getElementById("callbackPanel");
+let mode="signup";
+function showNotice(msg,type=""){notice.textContent=msg;notice.className="notice "+type;notice.style.display="block";}
+function configureMode(m){mode=m;panel.classList.remove("hidden");signedPanel.classList.add("hidden");title.textContent=m==="signup"?"Criar conta":"Entrar";desc.textContent=m==="signup"?"Junta-te à MONTRA.":"Acede à tua conta MONTRA.";submit.textContent=m==="signup"?"Criar conta":"Entrar";typeWrap.classList.toggle("hidden",m!=="signup");switchText.innerHTML=m==="signup"?'Já tens conta? <a href="#" id="switchMode">Entrar</a>':'Ainda não tens conta? <a href="#" id="switchMode">Criar conta</a>';document.getElementById("switchMode").onclick=(e)=>{e.preventDefault();configureMode(mode==="signup"?"login":"signup")};panel.scrollIntoView({behavior:"smooth",block:"center"});}
+document.getElementById("loginNav").onclick=()=>configureMode("login");
+document.getElementById("signupNav").onclick=()=>configureMode("signup");
+form.addEventListener("submit",async e=>{e.preventDefault();notice.style.display="none";if(!supabase){showNotice("A ligação ao Supabase ainda não está configurada. Preencha SUPABASE_URL e a chave pública anon no código antes de usar o registo.","error");return;}
+const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,accountType=document.getElementById("accountType").value;
+submit.disabled=true;submit.textContent="A processar…";
+try{
+ if(mode==="signup"){
+   const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+"/"}});
+   if(error)throw error;
+   if(data.user && !data.session)showNotice("Registo recebido. Verifica a tua caixa de e-mail e abre o link de confirmação. O retorno será para este site: "+window.location.origin,"success");
+   else showNotice("Conta criada. Podes continuar.","success");
+ }else{
+   const {data,error}=await supabase.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   showSession(data.user);
+ }
+}catch(err){showNotice(err.message||"Ocorreu um erro no registo/login. Tenta novamente mais tarde.","error");}
+finally{submit.disabled=false;submit.textContent=mode==="signup"?"Criar conta":"Entrar";}
+});
+function showSession(user){panel.classList.add("hidden");signedPanel.classList.remove("hidden");document.getElementById("signedEmail").textContent=user?.email||"";document.getElementById("signedInfo").textContent="Sessão iniciada. Os perfis e funcionalidades restantes serão ligados na próxima etapa.";}
+document.getElementById("logoutBtn").onclick=async()=>{if(supabase)await supabase.auth.signOut();signedPanel.classList.add("hidden");configureMode("login");};
+async function handleCallback(){const params=new URLSearchParams(location.search);const hashParams=new URLSearchParams(location.hash.slice(1));if(params.has("error")||hashParams.has("error")){callbackPanel.classList.remove("hidden");let msg=params.get("error_description")||hashParams.get("error_description")||"Falha na confirmação.";const cb=document.getElementById("callbackNotice");cb.textContent=msg;cb.className="notice error";cb.style.display="block";return;}if(supabase){const {data,error}=await supabase.auth.getSession();if(error)return;if(data.session){callbackPanel.classList.remove("hidden");const cb=document.getElementById("callbackNotice");cb.textContent="E-mail confirmado ou sessão recuperada. Já podes entrar na MONTRA.";cb.className="notice success";cb.style.display="block";}}}
+await handleCallback();
+if(supabase){const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user)showSession(session.user);});}
+</script>
+</body>
+</html>
