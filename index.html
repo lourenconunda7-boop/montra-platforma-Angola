@@ -74,7 +74,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = "COLOCA_AQUI_URL_DO_SUPABASE";
 const SUPABASE_ANON_KEY = "COLOCA_AQUI_CHAVE_PUBLICA_ANON";
 
-const supabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("COLOCA_AQUI") && !SUPABASE_ANON_KEY.includes("COLOCA_AQUI");
+const supabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("https://cldrouqrtqkyfbordihk.supabase.co") && !SUPABASE_ANON_KEY.includes("sb_publishable_DYqqQyV6N6ua-KTD2j-yaA_lfgq1r9U");
 const supabase = supabaseReady ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 const panel=document.getElementById("authPanel"),form=document.getElementById("authForm"),notice=document.getElementById("notice");
