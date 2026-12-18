@@ -1,660 +1,905 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="MONTRA — Uma montra. Milhares de possibilidades.">
 <title>MONTRA — Angola</title>
 
 <style>
 :root {
-  --ink:#10243b;
+  --blue:#10243b;
+  --blue2:#0c3154;
   --gold:#e7b65b;
   --paper:#f4f6f8;
   --white:#fff;
   --muted:#657487;
   --line:#e1e7ed;
-  --blue:#0c3154;
+  --green:#25b86a;
+  --red:#d9534f;
 }
-* { box-sizing:border-box; }
+
+* {box-sizing:border-box}
 
 body {
   margin:0;
+  font-family:Arial,sans-serif;
   background:var(--paper);
-  color:var(--ink);
-  font-family:system-ui,Arial,sans-serif;
+  color:var(--blue);
 }
 
-header {
-  background:white;
-  border-bottom:1px solid var(--line);
-  padding:14px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:sticky;
-  top:0;
-  z-index:10;
+button,input,textarea,select {font:inherit}
+button {cursor:pointer;border:0}
+button:disabled {opacity:.5;cursor:not-allowed}
+
+.pagina {
+  display:none;
+  min-height:100vh;
+  padding:15px;
+}
+
+.pagina.ativa {display:block}
+
+.conteudo {
+  max-width:1100px;
+  margin:auto;
+  padding-bottom:100px;
 }
 
 .brand {
-  font-size:22px;
+  font-size:29px;
   font-weight:900;
-  letter-spacing:.04em;
+  letter-spacing:-1px;
 }
-.brand span { color:var(--gold); }
-.brand small {
-  display:block;
-  font-size:10px;
-  letter-spacing:2px;
+
+.brand span {color:var(--gold)}
+
+.marca-secundaria {
   color:var(--muted);
+  font-size:12px;
+  letter-spacing:2px;
 }
 
-button {
-  border:0;
-  border-radius:12px;
-  padding:13px 16px;
-  font-weight:700;
-  cursor:pointer;
-  background:var(--blue);
-  color:white;
-}
-button:disabled {
-  opacity:.6;
-  cursor:not-allowed;
-}
-.secondary { background:#edf2f6;color:var(--ink); }
-.gold { background:var(--gold);color:#18283a; }
-
-main {
-  max-width:1000px;
+.topbar {
+  max-width:1100px;
   margin:auto;
-  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 4px;
+  gap:10px;
+}
+
+.top-actions {
+  display:flex;
+  gap:8px;
+}
+
+.icon-button {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font-size:19px;
 }
 
 .hero {
   background:linear-gradient(135deg,#0c3154,#173c5d);
   color:white;
-  border-radius:22px;
-  padding:32px 22px;
-  margin:12px 0 22px;
-}
-.hero small {
-  color:#f3ca77;
-  font-weight:800;
-  letter-spacing:.14em;
-}
-.hero h1 {
-  font-size:clamp(28px,6vw,48px);
-  line-height:1.08;
-}
-.hero p {
-  color:#d8e5ef;
-  max-width:650px;
-  font-size:17px;
+  border-radius:20px;
+  padding:26px 22px;
+  margin:12px 0 20px;
 }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
+.hero small {
+  color:#f3ca77;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(27px,6vw,42px);
+  margin:14px 0;
+}
+
+.hero p {
+  color:#d8e5ef;
+  line-height:1.6;
 }
 
 .card,.auth {
   background:white;
   border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px;
+  border-radius:16px;
+  padding:17px;
+  margin:14px 0;
+  color:var(--blue);
 }
 
-.auth {
-  max-width:540px;
-  margin:20px auto;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:13px;
 }
 
-.card h2 { margin-top:0; }
-.muted { color:var(--muted);font-size:14px; }
-
-label {
-  display:block;
-  margin:12px 0 6px;
-  font-weight:700;
-  font-size:14px;
+.primary {
+  background:var(--gold);
+  color:var(--blue);
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:bold;
 }
 
-input,select {
+.secondary {
+  background:#eaf0f5;
+  color:var(--blue);
+  padding:11px 15px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+.danger {
+  background:#fde8e7;
+  color:#a52b27;
+  padding:11px 15px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+input,textarea,select {
   width:100%;
   padding:13px;
-  border:1px solid #cbd6df;
-  border-radius:10px;
-  font:inherit;
+  margin:7px 0;
+  border:1px solid var(--line);
+  border-radius:9px;
   background:white;
+  color:var(--blue);
 }
 
-form button {
+textarea {resize:vertical}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.hidden {display:none!important}
+
+.pagina-publica {
+  background:var(--blue);
+  color:white;
+  text-align:center;
+  padding-top:45px;
+}
+
+.pagina-publica .conteudo {
+  max-width:600px;
+}
+
+.pagina-publica .auth {
+  color:var(--blue);
+  text-align:left;
+}
+
+.avatar {
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:#dce8f3;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+  font-size:18px;
+  flex-shrink:0;
+}
+
+.profile-head {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.post-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.post-head div:last-child {flex:1}
+
+.post-text {
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.actions {
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:8px;
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  margin-top:12px;
+}
+
+.actions button {
+  background:none;
+  color:var(--muted);
+  font-weight:bold;
+}
+
+.comment-list {
+  background:#f7f9fb;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.member {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 5px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+
+.member-info {flex:1;min-width:0}
+.member-info strong {display:block}
+.member:hover {background:#f7f9fb}
+
+.online-dot {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  background:var(--green);
+  border-radius:50%;
+  margin-right:5px;
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
   width:100%;
-  margin-top:18px;
+  display:none;
+  justify-content:space-around;
+  background:white;
+  border-top:1px solid var(--line);
+  padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+  z-index:100;
 }
 
-.notice {
-  padding:12px;
-  border-radius:12px;
-  background:#fff6dd;
-  color:#654800;
-  font-size:14px;
-  margin:12px 0;
-  display:none;
+.bottom-nav.visivel {display:flex}
+
+.bottom-nav button {
+  background:none;
+  color:var(--muted);
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+}
+
+.bottom-nav button.active {
+  color:var(--blue2);
+  font-weight:bold;
+}
+
+.nav-icon {font-size:21px}
+
+.chat-layout {
+  display:grid;
+  grid-template-columns:270px 1fr;
+  gap:14px;
+}
+
+.chat-area {
+  min-height:480px;
+  display:flex;
+  flex-direction:column;
+}
+
+#conversa {
+  flex:1;
+  min-height:250px;
+  max-height:400px;
+  overflow-y:auto;
+  padding:10px 2px;
+}
+
+.bolha {
+  background:#e8f0fa;
+  padding:11px 13px;
+  border-radius:14px 14px 14px 3px;
+  margin:9px 0;
+  max-width:85%;
   overflow-wrap:anywhere;
 }
-.success { background:#e6f6ed;color:#155a35; }
-.error { background:#ffe9e9;color:#7d2020; }
 
-.hidden { display:none!important; }
-
-.post {
-  padding:16px;
-  background:white;
-  border-radius:16px;
-  border:1px solid var(--line);
-  margin:12px 0;
+.bolha.eu {
+  background:#d9f4e2;
+  margin-left:auto;
+  border-radius:14px 14px 3px 14px;
 }
 
-footer {
-  text-align:center;
-  padding:24px;
+.bolha small {
+  display:block;
+  text-align:right;
   color:var(--muted);
-  font-size:14px;
+  font-size:10px;
+  margin-top:5px;
 }
-footer strong { color:var(--ink); }
 
-.dashboard-actions {
+.audio-player {
+  width:100%;
+  max-width:250px;
+}
+
+.chat-input {
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+
+.product-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:13px;
+}
+
+.product {
+  background:white;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid var(--line);
+}
+
+.product-image {
+  height:125px;
+  background:#e9eff5;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-size:42px;
+}
+
+.product-price {
+  font-size:19px;
+  font-weight:bold;
+  color:var(--blue2);
+}
+
+.video-box {
+  background:#101010;
+  color:white;
+  border-radius:16px;
+  padding:14px;
+  margin:15px auto;
+  max-width:430px;
+}
+
+.video-box video {
+  width:100%;
+  max-height:550px;
+  object-fit:contain;
+  border-radius:10px;
+}
+
+.video-box p {color:white}
+
+.link-button {
+  color:var(--blue2);
+  background:none;
+  text-decoration:underline;
+  padding:5px;
+}
+
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   gap:10px;
-  margin-top:16px;
 }
 
-.account-link {
-  text-align:center;
-  margin-top:18px;
+.badge {
+  background:#eaf0f5;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
 }
 
-.account-link a {
-  color:var(--blue);
-  font-weight:700;
-}
-
-@media(max-width:540px) {
-  header { flex-wrap:wrap;gap:12px; }
-  .hero { padding:26px 18px; }
+@media(max-width:650px) {
+  .pagina {padding:12px}
+  .chat-layout {grid-template-columns:1fr}
+  .chat-area {min-height:440px}
+  .hero {padding:22px}
+  .bottom-nav button {font-size:9px}
+  .nav-icon {font-size:19px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">
-    MONTRA<span>.</span>
-    <small>NUNDAGEM</small>
+<!-- CABEÇALHO -->
+
+<header id="cabecalho" class="topbar hidden">
+  <div>
+    <div class="brand">MONTRA<span>.</span></div>
+    <div class="marca-secundaria">NUNDAGEM • ANGOLA</div>
   </div>
-  <span class="muted">ANGOLA</span>
+
+  <div class="top-actions">
+    <button class="icon-button" onclick="mostrarPagina('notificacoes')" title="Notificações">♧</button>
+    <button class="icon-button" onclick="mostrarPagina('meuperfil')" title="Perfil">👤</button>
+  </div>
 </header>
 
-<main>
+<!-- 1. APRESENTAÇÃO -->
 
-<section class="hero">
-  <small>LOBITO • BENGUELA • ANGOLA</small>
-  <h1>O teu negócio merece ser visto.</h1>
-  <p>
-    Uma montra. Milhares de possibilidades.
-    Descobre pessoas, produtos, serviços e oportunidades
-    da tua comunidade.
-  </p>
-  <button class="gold" id="exploreBtn">
-    Explorar a MONTRA
-  </button>
-</section>
+<section id="inicio" class="pagina pagina-publica ativa">
+  <div class="conteudo">
+    <div class="brand">MONTRA<span>.</span></div>
+    <p>NUNDAGEM • ANGOLA</p>
 
-<!-- FORMULÁRIO DE ACESSO -->
-
-<section class="auth" id="authPanel">
-
-  <h2 id="formTitle">Cria a tua conta na MONTRA</h2>
-
-  <p class="muted" id="formDesc">
-    Preenche os teus dados e começa a fazer parte da comunidade.
-  </p>
-
-  <div class="notice" id="notice"></div>
-
-  <form id="authForm">
-
-    <div id="nameWrap">
-      <label for="fullName">Nome completo</label>
-      <input
-        id="fullName"
-        type="text"
-        placeholder="Introduz o teu nome completo"
-        autocomplete="name"
-        required
-      >
+    <div class="hero">
+      <small>LOBITO • BENGUELA • ANGOLA</small>
+      <h1>O teu negócio merece ser visto.</h1>
+      <p>
+        Uma montra. Milhares de possibilidades.
+        Descobre pessoas, produtos, serviços,
+        ideias e oportunidades.
+      </p>
+      <button class="primary" onclick="mostrarPagina('registo')">
+        EXPLORAR A MONTRA
+      </button>
     </div>
 
-    <label for="email">E-mail</label>
-    <input
-      id="email"
-      type="email"
-      placeholder="teuemail@exemplo.com"
-      autocomplete="email"
-      required
-    >
-
-    <label for="password">Senha</label>
-    <input
-      id="password"
-      type="password"
-      placeholder="Mínimo de 6 caracteres"
-      minlength="6"
-      autocomplete="new-password"
-      required
-    >
-
-    <div id="accountTypeWrap">
-      <label for="accountType">Tipo de conta</label>
-      <select id="accountType" required>
-        <option value="normal">Normal</option>
-        <option value="empreendedor">Empreendedor</option>
-        <option value="empresarial">Empresarial</option>
-      </select>
-    </div>
-
-    <button id="submitBtn" type="submit">
-      Criar minha conta
-    </button>
-
-  </form>
-
-  <p class="account-link muted">
-    Já tens uma conta?
-    <a href="#" id="switchMode">Entrar</a>
-  </p>
-
-</section>
-
-<!-- PAINEL DO UTILIZADOR -->
-
-<section class="card hidden" id="signedPanel">
-
-  <h2 id="signedHeading">Bem-vindo à MONTRA!</h2>
-
-  <p id="signedName"></p>
-  <p id="signedEmail" class="muted"></p>
-  <p id="signedInfo" class="muted"></p>
-
-  <div id="dashboardContent"></div>
-
-  <button class="secondary" id="logoutBtn">
-    Terminar sessão
-  </button>
-
-</section>
-
-<!-- MERCADO -->
-
-<section id="market" class="grid">
-
-  <article class="card">
-    <h2>🛍️ Mercado</h2>
-    <p class="muted">Produtos, serviços e negócios locais.</p>
-  </article>
-
-  <article class="card">
-    <h2>🎬 Vídeos</h2>
-    <p class="muted">Conteúdos curtos da comunidade.</p>
-  </article>
-
-  <article class="card">
-    <h2>💬 Mensagens</h2>
-    <p class="muted">Conversas entre membros.</p>
-  </article>
-
-  <article class="card">
-    <h2>📍 Pulso Local</h2>
-    <p class="muted">O que se passa na tua cidade.</p>
-  </article>
-
-</section>
-
-<section id="feed">
-  <div class="post">
-    <strong>Bem-vindo à MONTRA</strong>
-    <p class="muted">
-      O espaço digital para descobrir e dar visibilidade
-      aos negócios e iniciativas locais.
-    </p>
+    <p>Conecta-te. Descobre. Comunica. Cresce.</p>
   </div>
 </section>
 
-</main>
+<!-- 2. REGISTO -->
 
-<footer>
-  MONTRA por <strong>NUNDAGEM</strong>
-  · Do propósito à realização
-</footer>
+<section id="registo" class="pagina pagina-publica">
+  <div class="conteudo">
+    <div class="brand">MONTRA<span>.</span></div>
 
-<script type="module">
+    <div class="auth">
+      <h2>Criar a minha conta</h2>
+      <p class="muted">Junta-te à comunidade MONTRA.</p>
 
-import { createClient } from
-"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+      <label>Nome completo</label>
+      <input id="nome" type="text" placeholder="O teu nome">
 
-/* CONFIGURAÇÃO SUPABASE */
+      <label>E-mail</label>
+      <input id="email" type="email" placeholder="exemplo@email.com">
 
-const SUPABASE_URL =
-"https://cldrouqrtqkyfbordihk.supabase.co";
+      <label>Palavra-passe</label>
+      <input id="senha" type="password" placeholder="Mínimo de 8 caracteres">
 
-const SUPABASE_ANON_KEY =
-"sb_publishable_DYqqQyV6N6ua-KTD2j-yaA_lfgq1r9U";
+      <label>Tipo de conta</label>
+      <select id="tipo">
+        <option value="Normal">Normal</option>
+        <option value="Empreendedor">Empreendedor</option>
+        <option value="Empresarial">Empresarial</option>
+      </select>
 
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
-  }
-);
+      <p id="erro" style="color:#c0392b"></p>
 
-/* ELEMENTOS */
+      <button class="primary" onclick="criarConta()">
+        CRIAR CONTA E ENTRAR
+      </button>
 
-const panel = document.getElementById("authPanel");
-const form = document.getElementById("authForm");
-const notice = document.getElementById("notice");
-const submit = document.getElementById("submitBtn");
-const signedPanel = document.getElementById("signedPanel");
+      <p class="muted">
+        Esta versão é um protótipo local. A criação de contas reais
+        será ligada ao sistema de autenticação do Supabase.
+      </p>
 
-let mode = "signup";
+      <button class="link-button" onclick="mostrarPagina('inicio')">
+        Voltar
+      </button>
+    </div>
+  </div>
+</section>
 
-/* AVISOS */
+<!-- 3. FEED / INÍCIO -->
 
-function showNotice(message,type="") {
-  notice.textContent = message;
-  notice.className = "notice " + type;
-  notice.style.display = "block";
-}
+<section id="feed" class="pagina">
+  <div class="conteudo">
 
-/* MODO DE ENTRADA */
+    <div class="hero">
+      <small>PULSO LOCAL</small>
+      <h1 id="saudacao">O que se passa?</h1>
+      <p>As novidades da comunidade MONTRA.</p>
+    </div>
 
-function configureMode(newMode) {
-
-  mode = newMode;
-
-  panel.classList.remove("hidden");
-  signedPanel.classList.add("hidden");
-
-  notice.style.display = "none";
-
-  const signup = mode === "signup";
-
-  document.getElementById("formTitle").textContent =
-    signup ? "Cria a tua conta na MONTRA" : "Entrar na MONTRA";
-
-  document.getElementById("formDesc").textContent =
-    signup
-    ? "Preenche os teus dados e começa a fazer parte da comunidade."
-    : "Acede à tua conta MONTRA.";
-
-  document.getElementById("nameWrap")
-    .classList.toggle("hidden",!signup);
-
-  document.getElementById("accountTypeWrap")
-    .classList.toggle("hidden",!signup);
-
-  document.getElementById("fullName").required = signup;
-
-  document.getElementById("password").autocomplete =
-    signup ? "new-password" : "current-password";
-
-  submit.textContent =
-    signup ? "Criar minha conta" : "Entrar na minha conta";
-
-  document.getElementById("switchMode").textContent =
-    signup ? "Entrar" : "Criar conta";
-}
-
-document.getElementById("switchMode").onclick = event => {
-  event.preventDefault();
-  configureMode(mode === "signup" ? "login" : "signup");
-};
-
-/* EXPLORAR */
-
-document.getElementById("exploreBtn").onclick = () => {
-  document.getElementById("market").scrollIntoView({
-    behavior:"smooth"
-  });
-};
-
-/* PAINÉIS DAS CONTAS */
-
-function showSession(user) {
-
-  if (!user) return;
-
-  panel.classList.add("hidden");
-  signedPanel.classList.remove("hidden");
-
-  const metadata = user.user_metadata || {};
-
-  const type = metadata.account_type || "normal";
-
-  const name = metadata.full_name || "Membro MONTRA";
-
-  const names = {
-    normal:"Normal",
-    empreendedor:"Empreendedor",
-    empresarial:"Empresarial"
-  };
-
-  document.getElementById("signedHeading").textContent =
-    "Bem-vindo à MONTRA!";
-
-  document.getElementById("signedName").textContent =
-    name;
-
-  document.getElementById("signedEmail").textContent =
-    user.email || "";
-
-  document.getElementById("signedInfo").textContent =
-    "Tipo de conta: " + (names[type] || "Normal");
-
-  const dashboards = {
-    normal: `
-      <h3>Painel Pessoal</h3>
-      <div class="dashboard-actions">
-        <button class="secondary">Meu perfil</button>
-        <button class="secondary">Publicações</button>
-        <button class="secondary">Mensagens</button>
+    <div class="card">
+      <div class="profile-head">
+        <div class="avatar" id="avatarPublicar">M</div>
+        <strong id="nomePublicar">Criar publicação</strong>
       </div>
-    `,
 
-    empreendedor: `
-      <h3>Painel do Empreendedor</h3>
-      <div class="dashboard-actions">
-        <button class="secondary">Meu negócio</button>
-        <button class="secondary">Produtos</button>
-        <button class="secondary">Serviços</button>
-        <button class="secondary">Clientes</button>
+      <textarea id="publicacao" rows="3"
+        placeholder="O que estás a pensar?"></textarea>
+
+      <div class="section-title">
+        <span class="muted">Partilha uma ideia com a comunidade.</span>
+        <button class="primary" onclick="publicar()">PUBLICAR</button>
       </div>
-    `,
+    </div>
 
-    empresarial: `
-      <h3>Painel Empresarial</h3>
-      <div class="dashboard-actions">
-        <button class="secondary">Minha empresa</button>
-        <button class="secondary">Publicidade</button>
-        <button class="secondary">Equipa</button>
-        <button class="secondary">Estatísticas</button>
+    <div class="section-title">
+      <h2>Publicações</h2>
+      <button class="link-button" onclick="mostrarPagina('explorar')">
+        Explorar
+      </button>
+    </div>
+
+    <div id="listaPublicacoes"></div>
+  </div>
+</section>
+
+<!-- 4. EXPLORAR -->
+
+<section id="explorar" class="pagina">
+  <div class="conteudo">
+    <div class="hero">
+      <small>DESCOBERTA</small>
+      <h1>Explorar MONTRA</h1>
+      <p>Encontra membros, negócios e oportunidades.</p>
+    </div>
+
+    <input id="pesquisaExplorar"
+      placeholder="Pesquisar pessoas, produtos ou serviços..."
+      oninput="pesquisarTudo(this.value)">
+
+    <div class="card">
+      <h3>Membros</h3>
+      <div id="resultadosMembros"></div>
+    </div>
+
+    <div class="card">
+      <h3>Produtos e serviços</h3>
+      <div id="resultadosProdutos"></div>
+    </div>
+
+    <div class="card">
+      <h3>Atalhos</h3>
+      <button class="secondary" onclick="mostrarPagina('mercado')">Abrir Mercado</button>
+      <button class="secondary" onclick="mostrarPagina('videos')">Ver vídeos</button>
+      <button class="secondary" onclick="mostrarPagina('mensagem')">Abrir Mensagem</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. VÍDEOS -->
+
+<section id="videos" class="pagina">
+  <div class="conteudo">
+    <div class="hero">
+      <small>MONTRA VÍDEOS</small>
+      <h1>Vídeos da comunidade</h1>
+      <p>Histórias, criatividade, negócios e talento.</p>
+    </div>
+
+    <div class="card">
+      <h3>Publicar vídeo</h3>
+      <input type="file" id="ficheiroVideo" accept="video/*">
+      <button class="primary" onclick="publicarVideo()">PUBLICAR VÍDEO</button>
+      <p class="muted">Os vídeos desta demonstração são carregados apenas neste dispositivo.</p>
+    </div>
+
+    <div id="listaVideos"></div>
+  </div>
+</section>
+
+<!-- 6. MENSAGEM -->
+
+<section id="mensagem" class="pagina">
+  <div class="conteudo">
+    <div class="hero">
+      <small>COMUNICAÇÃO MONTRA</small>
+      <h1>Mensagem.</h1>
+      <p>Conversa com os membros da comunidade.</p>
+    </div>
+
+    <div class="chat-layout">
+      <div class="card">
+        <h3>Conversas</h3>
+        <input id="pesquisaMembro"
+          placeholder="Pesquisar membros..."
+          oninput="filtrarMembros(this.value)">
+        <div id="membros"></div>
       </div>
-    `
-  };
 
-  document.getElementById("dashboardContent").innerHTML =
-    dashboards[type] || dashboards.normal;
+      <div class="card chat-area">
+        <div class="profile-head">
+          <div class="avatar" id="avatarConversa">M</div>
+          <div>
+            <h3 id="nomeConversa">Mensagem</h3>
+            <small id="estadoConversa" class="muted">Escolhe um membro</small>
+          </div>
+        </div>
 
-}
+        <hr>
 
-/* REGISTO E LOGIN */
+        <div id="conversa">
+          <p class="muted">Seleciona um membro para iniciar uma conversa.</p>
+        </div>
 
-form.addEventListener("submit",async event => {
+        <div class="chat-input">
+          <textarea id="textoMensagem" rows="2"
+            placeholder="Escreve uma mensagem..."
+            onkeydown="atalhoEnviar(event)"></textarea>
 
-  event.preventDefault();
+          <button class="primary" onclick="enviarMensagem()">ENVIAR</button>
 
-  notice.style.display = "none";
+          <button class="secondary" id="botaoAudio" onclick="gravarAudio()">
+            🎤 ÁUDIO
+          </button>
 
-  const email =
-    document.getElementById("email").value.trim();
+          <button class="secondary"
+            onclick="document.getElementById('ficheiroAudio').click()">
+            📎 ANEXAR ÁUDIO
+          </button>
 
-  const password =
-    document.getElementById("password").value;
+          <input type="file" id="ficheiroAudio" accept="audio/*"
+            hidden onchange="enviarFicheiroAudio(this)">
 
-  const fullName =
-    document.getElementById("fullName").value.trim();
+          <small id="estadoAudio" class="muted"></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  const accountType =
-    document.getElementById("accountType").value;
+<!-- 7. MERCADO -->
 
-  submit.disabled = true;
-  submit.textContent = "A processar...";
+<section id="mercado" class="pagina">
+  <div class="conteudo">
+    <div class="hero">
+      <small>MERCADO DIGITAL</small>
+      <h1>Mercado MONTRA</h1>
+      <p>Produtos, serviços e negócios num só lugar.</p>
+    </div>
 
+    <div class="card">
+      <h3>Publicar produto ou serviço</h3>
+
+      <input id="produtoNome" placeholder="Nome do produto ou serviço">
+
+      <select id="produtoCategoria">
+        <option value="Produtos">Produtos</option>
+        <option value="Serviços">Serviços</option>
+        <option value="Tecnologia">Tecnologia</option>
+        <option value="Moda">Moda</option>
+        <option value="Alimentação">Alimentação</option>
+        <option value="Outros">Outros</option>
+      </select>
+
+      <input id="produtoPreco" type="number" min="0" placeholder="Preço em Kz">
+
+      <textarea id="produtoDescricao" rows="2"
+        placeholder="Descrição do produto ou serviço"></textarea>
+
+      <button class="primary" onclick="adicionarProduto()">
+        PUBLICAR NO MERCADO
+      </button>
+    </div>
+
+    <h2>Descobrir no Mercado</h2>
+    <input id="pesquisaMercado" placeholder="Pesquisar no Mercado..."
+      oninput="mostrarProdutos(this.value)">
+
+    <div class="product-grid" id="produtos"></div>
+  </div>
+</section>
+
+<!-- 8. PERFIL -->
+
+<section id="meuperfil" class="pagina">
+  <div class="conteudo">
+    <div class="hero">
+      <small>MINHA CONTA</small>
+      <h1>Meu perfil</h1>
+      <p>Gere a tua presença na MONTRA.</p>
+    </div>
+
+    <div class="card">
+      <div class="profile-head">
+        <div class="avatar" id="avatarPerfil">M</div>
+        <div>
+          <h2 id="perfilNome">Membro MONTRA</h2>
+          <p id="perfilTipo" class="muted">Conta Normal</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <p id="perfilEmail"></p>
+
+      <label>Sobre mim</label>
+      <textarea id="sobreMim" rows="4"
+        placeholder="Escreve uma descrição sobre ti..."></textarea>
+
+      <button class="primary" onclick="guardarPerfil()">GUARDAR PERFIL</button>
+    </div>
+
+    <div class="card">
+      <h3>Atalhos da minha conta</h3>
+      <button class="secondary" onclick="mostrarPagina('feed')">As minhas publicações</button>
+      <button class="secondary" onclick="mostrarPagina('mercado')">Mercado</button>
+      <button class="secondary" onclick="mostrarPagina('notificacoes')">Notificações</button>
+      <button class="secondary" onclick="mostrarPagina('definicoes')">Definições</button>
+    </div>
+
+    <button class="danger" onclick="sair()">TERMINAR SESSÃO</button>
+  </div>
+</section>
+
+<!-- 9. NOTIFICAÇÕES -->
+
+<section id="notificacoes" class="pagina">
+  <div class="conteudo">
+    <div class="hero">
+      <small>ATUALIZAÇÕES</small>
+      <h1>Notificações</h1>
+      <p>Acompanha as novidades da MONTRA.</p>
+    </div>
+
+    <div class="card">
+      <p>Bem-vindo à MONTRA!</p>
+      <p class="muted">Este espaço apresentará notificações da tua conta quando o sistema estiver ligado ao servidor.</p>
+    </div>
+
+    <button class="secondary" onclick="mostrarPagina('feed')">Voltar ao Início</button>
+  </div>
+</section>
+
+<!-- 10. DEFINIÇÕES -->
+
+<section id="definicoes" class="pagina">
+  <div class="conteudo">
+    <div class="hero">
+      <small>CONFIGURAÇÃO</small>
+      <h1>Definições</h1>
+      <p>Opções da tua experiência MONTRA.</p>
+    </div>
+
+    <div class="card">
+      <h3>Conta</h3>
+      <p class="muted">Tipo de conta e informações do perfil.</p>
+      <button class="secondary" onclick="mostrarPagina('meuperfil')">Editar perfil</button>
+    </div>
+
+    <div class="card">
+      <h3>Privacidade e segurança</h3>
+      <p class="muted">As definições de segurança e privacidade serão integradas com o sistema de contas real.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sobre a MONTRA</h3>
+      <p>MONTRA — Uma montra. Milhares de possibilidades.</p>
+      <p class="muted">NUNDAGEM • ANGOLA</p>
+    </div>
+
+    <button class="secondary" onclick="mostrarPagina('meuperfil')">Voltar ao perfil</button>
+  </div>
+</section>
+
+<!-- NAVEGAÇÃO PRINCIPAL -->
+
+<nav class="bottom-nav" id="navegacao">
+  <button data-page="feed" onclick="mostrarPagina('feed',this)">
+    <span class="nav-icon">⌂</span>Início
+  </button>
+
+  <button data-page="explorar" onclick="mostrarPagina('explorar',this)">
+    <span class="nav-icon">⌕</span>Explorar
+  </button>
+
+  <button data-page="videos" onclick="mostrarPagina('videos',this)">
+    <span class="nav-icon">▶</span>Vídeos
+  </button>
+
+  <button data-page="mensagem" onclick="mostrarPagina('mensagem',this)">
+    <span class="nav-icon">✉</span>Mensagem
+  </button>
+
+  <button data-page="mercado" onclick="mostrarPagina('mercado',this)">
+    <span class="nav-icon">▣</span>Mercado
+  </button>
+
+  <button data-page="meuperfil" onclick="mostrarPagina('meuperfil',this)">
+    <span class="nav-icon">●</span>Perfil
+  </button>
+</nav>
+
+<script>
+/* ======================================
+   1. DADOS E ESTADO DA MONTRA
+====================================== */
+
+let membro = null;
+let conversaAtual = "";
+let mensagens = {};
+let publicacoes = [];
+let produtos = [];
+let gravador = null;
+let streamAudio = null;
+let gravacaoEmCurso = false;
+let destinoGravacao = "";
+
+const membrosMontra = [
+  {nome:"Equipa MONTRA",online:true,tipo:"Empresarial"},
+  {nome:"Membro 01",online:true,tipo:"Normal"},
+  {nome:"Membro 02",online:false,tipo:"Empreendedor"},
+  {nome:"Membro 03",online:true,tipo:"Normal"},
+  {nome:"Membro 04",online:false,tipo:"Empresarial"}
+];
+
+const paginasPrivadas = [
+  "feed","explorar","videos","mensagem",
+  "mercado","meuperfil","notificacoes","definicoes"
+];
+
+function guardarLocal(chave,dados) {
   try {
-
-    if (mode === "signup") {
-
-      if (!fullName) {
-        throw new Error("Introduz o teu nome completo.");
-      }
-
-      const {data,error} = await supabase.auth.signUp({
-
-        email,
-        password,
-
-        options: {
-          emailRedirectTo: window.location.origin,
-
-          data: {
-            full_name: fullName,
-            account_type: accountType
-          }
-        }
-
-      });
-
-      if (error) throw error;
-
-      if (data.session && data.user) {
-
-        showSession(data.user);
-
-      } else {
-
-        showNotice(
-          "Registo recebido! Confirma o teu e-mail para ativar a conta. Depois poderás entrar na MONTRA.",
-          "success"
-        );
-
-      }
-
-    } else {
-
-      const {data,error} =
-        await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
-
-      if (error) throw error;
-
-      showSession(data.user);
-
-    }
-
-  } catch(error) {
-
-    showNotice(
-      error.message || "Ocorreu um erro. Tenta novamente.",
-      "error"
-    );
-
-  } finally {
-
-    submit.disabled = false;
-
-    submit.textContent =
-      mode === "signup"
-      ? "Criar minha conta"
-      : "Entrar na minha conta";
-
+    localStorage.setItem(chave,JSON.stringify(dados));
+  } catch(e) {
+    console.warn("Não foi possível guardar os dados.",e);
   }
+}
 
-});
+function lerLocal(chave,valorPadrao) {
+  try {
+    const dados=localStorage.getItem(chave);
+    return dados ? JSON.parse(dados) : valorPadrao;
+  } catch(e) {
+    return valorPadrao;
+  }
+}
 
-/* TERMINAR SESSÃO */
+/* ======================================
+   2. NAVEGAÇÃO GERAL
+====================================== */
 
-document.getElementById("logoutBtn").onclick =
-  async () => {
-
-    const {error} = await supabase.auth.signOut();
-
-    if (error) {
-      showNotice(error.message,"error");
-      return;
-    }
-
-    signedPanel.classList.add("hidden");
-    configureMode("login");
-
-  };
-
-/* INICIALIZAÇÃO */
-
-async function initializeApp() {
-
-  const {data,error} = await supabase.auth.getSession();
-
-  if (error) {
-    showNotice(
-      "Não foi possível recuperar a sessão. Tenta entrar novamente.",
-      "error"
-    );
+function mostrarPagina(id,botao) {
+  const pagina=document.getElementById(id);
+  if(!pagina) {
+    console.warn("Página não encontrada:",id);
     return;
   }
 
-  if (data.session?.user) {
-    showSession(data.session.user);
+  if(paginasPrivadas.includes(id) && !membro) {
+    mostrarPagina("registo");
+    return;
   }
 
-}
+  document.querySelectorAll(".pagina")
+    .forEach(p=>p.classList.remove("ativa"));
 
-supabase.auth.onAuthStateChange((event,session) => {
+  pagina.classList.add("ativa");
 
-  if (session?.user) {
-    showSession(session.user);
-  }
+  const autenticado=!!membro;
+  document.getElementById("navegacao")
+    .classList.toggle("visivel",autenticado);
 
-  if (event === "SIGNED_OUT") {
-    signedPanel.classList.add("hidden");
-  }
+  document.getElementById("cabecalho")
+    .classList.toggle("hidden",!autenticado);
 
-});
+  document.querySelectorAll(".bottom-nav button")
+    .forEach(b=>b.classList.remove("active"));
 
-await initializeApp();
+  const botaoAtivo=botao ||
+    document.querySelector('.bottom-nav button[data-page="'+id+'"]');
 
-</script>
+  if(botaoAtivo) botaoAtivo.classList.add("active");
 
-</body>
-</html>
+  window.scro
