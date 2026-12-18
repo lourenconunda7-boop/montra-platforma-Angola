@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -6,900 +5,195 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="MONTRA — Uma montra. Milhares de possibilidades.">
 <title>MONTRA — Angola</title>
-
 <style>
-:root {
-  --blue:#10243b;
-  --blue2:#0c3154;
-  --gold:#e7b65b;
-  --paper:#f4f6f8;
-  --white:#fff;
-  --muted:#657487;
-  --line:#e1e7ed;
-  --green:#25b86a;
-  --red:#d9534f;
-}
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--paper);
-  color:var(--blue);
-}
-
-button,input,textarea,select {font:inherit}
-button {cursor:pointer;border:0}
-button:disabled {opacity:.5;cursor:not-allowed}
-
-.pagina {
-  display:none;
-  min-height:100vh;
-  padding:15px;
-}
-
-.pagina.ativa {display:block}
-
-.conteudo {
-  max-width:1100px;
-  margin:auto;
-  padding-bottom:100px;
-}
-
-.brand {
-  font-size:29px;
-  font-weight:900;
-  letter-spacing:-1px;
-}
-
-.brand span {color:var(--gold)}
-
-.marca-secundaria {
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:2px;
-}
-
-.topbar {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 4px;
-  gap:10px;
-}
-
-.top-actions {
-  display:flex;
-  gap:8px;
-}
-
-.icon-button {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:50%;
-  width:42px;
-  height:42px;
-  font-size:19px;
-}
-
-.hero {
-  background:linear-gradient(135deg,#0c3154,#173c5d);
-  color:white;
-  border-radius:20px;
-  padding:26px 22px;
-  margin:12px 0 20px;
-}
-
-.hero small {
-  color:#f3ca77;
-  font-weight:bold;
-  letter-spacing:2px;
-}
-
-.hero h1 {
-  font-size:clamp(27px,6vw,42px);
-  margin:14px 0;
-}
-
-.hero p {
-  color:#d8e5ef;
-  line-height:1.6;
-}
-
-.card,.auth {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:17px;
-  margin:14px 0;
-  color:var(--blue);
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:13px;
-}
-
-.primary {
-  background:var(--gold);
-  color:var(--blue);
-  padding:12px 18px;
-  border-radius:9px;
-  font-weight:bold;
-}
-
-.secondary {
-  background:#eaf0f5;
-  color:var(--blue);
-  padding:11px 15px;
-  border-radius:9px;
-  font-weight:bold;
-}
-
-.danger {
-  background:#fde8e7;
-  color:#a52b27;
-  padding:11px 15px;
-  border-radius:9px;
-  font-weight:bold;
-}
-
-input,textarea,select {
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:white;
-  color:var(--blue);
-}
-
-textarea {resize:vertical}
-
-.muted {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.hidden {display:none!important}
-
-.pagina-publica {
-  background:var(--blue);
-  color:white;
-  text-align:center;
-  padding-top:45px;
-}
-
-.pagina-publica .conteudo {
-  max-width:600px;
-}
-
-.pagina-publica .auth {
-  color:var(--blue);
-  text-align:left;
-}
-
-.avatar {
-  width:45px;
-  height:45px;
-  border-radius:50%;
-  background:#dce8f3;
-  display:grid;
-  place-items:center;
-  font-weight:bold;
-  font-size:18px;
-  flex-shrink:0;
-}
-
-.profile-head {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.post-head {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.post-head div:last-child {flex:1}
-
-.post-text {
-  line-height:1.6;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.actions {
-  display:flex;
-  justify-content:space-around;
-  flex-wrap:wrap;
-  gap:8px;
-  border-top:1px solid var(--line);
-  padding-top:12px;
-  margin-top:12px;
-}
-
-.actions button {
-  background:none;
-  color:var(--muted);
-  font-weight:bold;
-}
-
-.comment-list {
-  background:#f7f9fb;
-  padding:10px;
-  border-radius:10px;
-  margin-top:10px;
-}
-
-.member {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px 5px;
-  border-bottom:1px solid var(--line);
-  cursor:pointer;
-}
-
-.member-info {flex:1;min-width:0}
-.member-info strong {display:block}
-.member:hover {background:#f7f9fb}
-
-.online-dot {
-  display:inline-block;
-  width:8px;
-  height:8px;
-  background:var(--green);
-  border-radius:50%;
-  margin-right:5px;
-}
-
-.bottom-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  display:none;
-  justify-content:space-around;
-  background:white;
-  border-top:1px solid var(--line);
-  padding:8px 2px calc(8px + env(safe-area-inset-bottom));
-  z-index:100;
-}
-
-.bottom-nav.visivel {display:flex}
-
-.bottom-nav button {
-  background:none;
-  color:var(--muted);
-  font-size:10px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  min-width:0;
-}
-
-.bottom-nav button.active {
-  color:var(--blue2);
-  font-weight:bold;
-}
-
-.nav-icon {font-size:21px}
-
-.chat-layout {
-  display:grid;
-  grid-template-columns:270px 1fr;
-  gap:14px;
-}
-
-.chat-area {
-  min-height:480px;
-  display:flex;
-  flex-direction:column;
-}
-
-#conversa {
-  flex:1;
-  min-height:250px;
-  max-height:400px;
-  overflow-y:auto;
-  padding:10px 2px;
-}
-
-.bolha {
-  background:#e8f0fa;
-  padding:11px 13px;
-  border-radius:14px 14px 14px 3px;
-  margin:9px 0;
-  max-width:85%;
-  overflow-wrap:anywhere;
-}
-
-.bolha.eu {
-  background:#d9f4e2;
-  margin-left:auto;
-  border-radius:14px 14px 3px 14px;
-}
-
-.bolha small {
-  display:block;
-  text-align:right;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:5px;
-}
-
-.audio-player {
-  width:100%;
-  max-width:250px;
-}
-
-.chat-input {
-  border-top:1px solid var(--line);
-  padding-top:12px;
-}
-
-.product-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:13px;
-}
-
-.product {
-  background:white;
-  padding:14px;
-  border-radius:14px;
-  border:1px solid var(--line);
-}
-
-.product-image {
-  height:125px;
-  background:#e9eff5;
-  border-radius:10px;
-  display:grid;
-  place-items:center;
-  font-size:42px;
-}
-
-.product-price {
-  font-size:19px;
-  font-weight:bold;
-  color:var(--blue2);
-}
-
-.video-box {
-  background:#101010;
-  color:white;
-  border-radius:16px;
-  padding:14px;
-  margin:15px auto;
-  max-width:430px;
-}
-
-.video-box video {
-  width:100%;
-  max-height:550px;
-  object-fit:contain;
-  border-radius:10px;
-}
-
-.video-box p {color:white}
-
-.link-button {
-  color:var(--blue2);
-  background:none;
-  text-decoration:underline;
-  padding:5px;
-}
-
-.section-title {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.badge {
-  background:#eaf0f5;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:11px;
-}
-
-@media(max-width:650px) {
-  .pagina {padding:12px}
-  .chat-layout {grid-template-columns:1fr}
-  .chat-area {min-height:440px}
-  .hero {padding:22px}
-  .bottom-nav button {font-size:9px}
-  .nav-icon {font-size:19px}
-}
+:root{--blue:#10243b;--blue2:#0c3154;--gold:#e7b65b;--paper:#f4f6f8;--white:#fff;--muted:#657487;--line:#e1e7ed;--green:#25b86a;--red:#d9534f}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:var(--blue)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.5;cursor:not-allowed}
+.pagina{display:none;min-height:100vh;padding:14px}.pagina.ativa{display:block}.conteudo{max-width:1100px;margin:auto;padding-bottom:100px}
+.brand{font-size:30px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--gold)}.marca-secundaria{font-size:12px;letter-spacing:2px;color:var(--muted)}
+.topbar{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:10px}.top-actions{display:flex;gap:8px}.icon-button{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:19px}
+.hero{background:linear-gradient(135deg,#0c3154,#173c5d);color:#fff;border-radius:20px;padding:26px 22px;margin:12px 0 20px}.hero small{color:#f3ca77;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(27px,6vw,42px);margin:14px 0}.hero p{color:#d8e5ef;line-height:1.6}
+.card,.auth{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.primary{background:var(--gold);color:var(--blue);padding:12px 18px;border-radius:9px;font-weight:bold}.secondary{background:#eaf0f5;color:var(--blue);padding:11px 15px;border-radius:9px;font-weight:bold}.danger{background:#fde8e7;color:#a52b27;padding:11px 15px;border-radius:9px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--blue)}textarea{resize:vertical}
+label{display:block;font-size:13px;font-weight:bold;margin-top:8px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.pagina-publica{background:var(--blue);color:#fff;text-align:center;padding-top:45px}.pagina-publica .conteudo{max-width:600px}.pagina-publica .auth{color:var(--blue);text-align:left}
+.avatar{width:45px;height:45px;border-radius:50%;background:#dce8f3;display:grid;place-items:center;font-weight:bold;font-size:18px;flex-shrink:0}
+.profile-head,.post-head{display:flex;align-items:center;gap:10px}.profile-head>div:last-child,.post-head>div:last-child{min-width:0}
+.post-text{line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}.actions{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.actions button,.link-button{background:none;color:var(--blue2);font-weight:bold;padding:6px}
+.member{display:flex;align-items:center;gap:10px;padding:12px 5px;border-bottom:1px solid var(--line);cursor:pointer}.member-info{flex:1;min-width:0}.member-info strong{display:block}.online-dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:5px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:none;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:100}.bottom-nav.visivel{display:flex}.bottom-nav button{background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.bottom-nav button.active{color:var(--blue2);font-weight:bold}.nav-icon{font-size:21px}
+.chat-layout{display:grid;grid-template-columns:270px 1fr;gap:14px}.chat-area{min-height:470px;display:flex;flex-direction:column}#conversa{flex:1;min-height:230px;max-height:390px;overflow-y:auto;padding:10px 2px}.bolha{background:#e8f0fa;padding:11px 13px;border-radius:14px 14px 14px 3px;margin:9px 0;max-width:85%;overflow-wrap:anywhere}.bolha.eu{background:#d9f4e2;margin-left:auto;border-radius:14px 14px 3px 14px}.bolha small{display:block;text-align:right;color:var(--muted);font-size:10px;margin-top:5px}.audio-player{width:100%;max-width:250px}.chat-input{border-top:1px solid var(--line);padding-top:12px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}.product{background:#fff;padding:14px;border-radius:14px;border:1px solid var(--line)}.product-image{height:115px;background:#e9eff5;border-radius:10px;display:grid;place-items:center;font-size:42px}.product-price{font-size:19px;font-weight:bold;color:var(--blue2)}
+.video-box{background:#101010;color:#fff;border-radius:16px;padding:14px;margin:15px auto;max-width:430px}.video-box video{width:100%;max-height:500px;object-fit:contain;border-radius:10px}.video-box p{color:#fff}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.badge{background:#eaf0f5;padding:5px 9px;border-radius:20px;font-size:11px}
+.emoji-row{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0}.emoji-row button{background:#f0f4f8;border-radius:18px;padding:7px 10px;font-size:18px}.post-comments{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.comment-line{padding:7px 0;font-size:13px;border-bottom:1px solid #f0f2f4}.reaction-picker{display:flex;gap:5px;flex-wrap:wrap}.reaction-picker button{background:#f2f5f8;border-radius:18px;padding:6px 9px}.product-image img{width:100%;height:100%;object-fit:cover;border-radius:10px}.product-image{overflow:hidden}.profile-photo{width:78px;height:78px;object-fit:cover;border-radius:50%}.video-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.video-comments{background:#fff;border-radius:10px;padding:8px;color:var(--blue)}.tick{font-size:12px;color:var(--muted)}.tick.seen{color:#19a65a}.group-pill{font-size:12px;background:#eaf0f5;padding:5px 8px;border-radius:10px;margin:4px 0;display:block}.notice{padding:12px;border-radius:10px;background:#fff8e8;color:#6d531e;font-size:13px;line-height:1.5}.empty{padding:18px;text-align:center;color:var(--muted);background:#f7f9fb;border-radius:12px}
+@media(max-width:650px){.pagina{padding:12px}.chat-layout{grid-template-columns:1fr}.chat-area{min-height:430px}.hero{padding:22px}.bottom-nav button{font-size:9px}.nav-icon{font-size:19px}}
 </style>
 </head>
-
 <body>
-
-<!-- CABEÇALHO -->
-
 <header id="cabecalho" class="topbar hidden">
-  <div>
-    <div class="brand">MONTRA<span>.</span></div>
-    <div class="marca-secundaria">NUNDAGEM • ANGOLA</div>
-  </div>
-
+  <div><div class="brand">MONTRA<span>.</span></div><div class="marca-secundaria">NUNDAGEM • ANGOLA</div></div>
   <div class="top-actions">
     <button class="icon-button" onclick="mostrarPagina('notificacoes')" title="Notificações">♧</button>
     <button class="icon-button" onclick="mostrarPagina('meuperfil')" title="Perfil">👤</button>
   </div>
 </header>
 
-<!-- 1. APRESENTAÇÃO -->
-
+<!-- APRESENTAÇÃO -->
 <section id="inicio" class="pagina pagina-publica ativa">
-  <div class="conteudo">
-    <div class="brand">MONTRA<span>.</span></div>
-    <p>NUNDAGEM • ANGOLA</p>
-
-    <div class="hero">
-      <small>LOBITO • BENGUELA • ANGOLA</small>
-      <h1>O teu negócio merece ser visto.</h1>
-      <p>
-        Uma montra. Milhares de possibilidades.
-        Descobre pessoas, produtos, serviços,
-        ideias e oportunidades.
-      </p>
-      <button class="primary" onclick="mostrarPagina('registo')">
-        EXPLORAR A MONTRA
-      </button>
-    </div>
-
-    <p>Conecta-te. Descobre. Comunica. Cresce.</p>
+ <div class="conteudo">
+  <div class="brand">MONTRA<span>.</span></div><p>NUNDAGEM • ANGOLA</p>
+  <div class="hero">
+   <small>LOBITO • BENGUELA • ANGOLA</small>
+   <h1>O teu negócio merece ser visto.</h1>
+   <p>Uma montra. Milhares de possibilidades. Descobre pessoas, produtos, serviços, ideias e oportunidades.</p>
+   <button class="primary" onclick="mostrarPagina('registo')">EXPLORAR A MONTRA</button>
   </div>
+  <p>Conecta-te. Descobre. Comunica. Cresce.</p>
+ </div>
 </section>
 
-<!-- 2. REGISTO -->
-
+<!-- REGISTO -->
 <section id="registo" class="pagina pagina-publica">
-  <div class="conteudo">
-    <div class="brand">MONTRA<span>.</span></div>
-
-    <div class="auth">
-      <h2>Criar a minha conta</h2>
-      <p class="muted">Junta-te à comunidade MONTRA.</p>
-
-      <label>Nome completo</label>
-      <input id="nome" type="text" placeholder="O teu nome">
-
-      <label>E-mail</label>
-      <input id="email" type="email" placeholder="exemplo@email.com">
-
-      <label>Palavra-passe</label>
-      <input id="senha" type="password" placeholder="Mínimo de 8 caracteres">
-
-      <label>Tipo de conta</label>
-      <select id="tipo">
-        <option value="Normal">Normal</option>
-        <option value="Empreendedor">Empreendedor</option>
-        <option value="Empresarial">Empresarial</option>
-      </select>
-
-      <p id="erro" style="color:#c0392b"></p>
-
-      <button class="primary" onclick="criarConta()">
-        CRIAR CONTA E ENTRAR
-      </button>
-
-      <p class="muted">
-        Esta versão é um protótipo local. A criação de contas reais
-        será ligada ao sistema de autenticação do Supabase.
-      </p>
-
-      <button class="link-button" onclick="mostrarPagina('inicio')">
-        Voltar
-      </button>
-    </div>
+ <div class="conteudo">
+  <div class="brand">MONTRA<span>.</span></div>
+  <div class="auth">
+   <h2>Criar a minha conta</h2><p class="muted">Junta-te à comunidade MONTRA.</p>
+   <label for="nome">Nome completo</label><input id="nome" autocomplete="name" placeholder="O teu nome">
+   <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="exemplo@email.com">
+   <label for="senha">Palavra-passe</label><input id="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres">
+   <label for="tipo">Tipo de conta</label>
+   <select id="tipo"><option value="Normal">Normal</option><option value="Empreendedor">Empreendedor</option><option value="Empresarial">Empresarial</option></select>
+   <p id="erro" style="color:#c0392b"></p>
+   <button class="primary" onclick="criarConta()">CRIAR CONTA E ENTRAR</button>
+   <p class="muted">Protótipo de demonstração: os dados ficam guardados apenas neste dispositivo. A autenticação real será ligada ao Supabase.</p>
+   <button class="link-button" onclick="mostrarPagina('inicio')">Voltar</button>
   </div>
+ </div>
 </section>
 
-<!-- 3. FEED / INÍCIO -->
+<!-- FEED -->
+<section id="feed" class="pagina"><div class="conteudo">
+ <div class="hero"><small>PULSO LOCAL</small><h1 id="saudacao">O que se passa?</h1><p>As novidades da comunidade MONTRA.</p></div>
+ <div class="card">
+  <div class="profile-head"><div class="avatar" id="avatarPublicar">M</div><strong id="nomePublicar">Criar publicação</strong></div>
+  <textarea id="publicacao" rows="3" placeholder="O que estás a pensar?"></textarea>
+  <div class="emoji-row"><button type="button" onclick="inserirEmoji('publicacao','😊')">😊</button><button type="button" onclick="inserirEmoji('publicacao','❤️')">❤️</button><button type="button" onclick="inserirEmoji('publicacao','😂')">😂</button><button type="button" onclick="inserirEmoji('publicacao','👍')">👍</button><button type="button" onclick="inserirEmoji('publicacao','🔥')">🔥</button></div>
+  <div class="section-title"><span class="muted">Partilha uma ideia com a comunidade.</span><button class="primary" onclick="publicar()">PUBLICAR</button></div>
+ </div>
+ <div class="section-title"><h2>Publicações</h2><button class="link-button" onclick="mostrarPagina('explorar')">Explorar</button></div>
+ <div id="listaPublicacoes"></div>
+</div></section>
 
-<section id="feed" class="pagina">
-  <div class="conteudo">
+<!-- EXPLORAR -->
+<section id="explorar" class="pagina"><div class="conteudo">
+ <div class="hero"><small>DESCOBERTA</small><h1>Explorar MONTRA</h1><p>Encontra membros, negócios e oportunidades.</p></div>
+ <input id="pesquisaExplorar" placeholder="Pesquisar pessoas, produtos ou serviços..." oninput="pesquisarTudo(this.value)">
+ <div class="card"><h3>Membros</h3><div id="resultadosMembros"></div></div>
+ <div class="card"><h3>Produtos e serviços</h3><div id="resultadosProdutos"></div></div>
+ <div class="card"><h3>Atalhos</h3><button class="secondary" onclick="mostrarPagina('mercado')">Abrir Mercado</button> <button class="secondary" onclick="mostrarPagina('videos')">Ver vídeos</button> <button class="secondary" onclick="mostrarPagina('mensagem')">Abrir Mensagem</button></div>
+</div></section>
 
-    <div class="hero">
-      <small>PULSO LOCAL</small>
-      <h1 id="saudacao">O que se passa?</h1>
-      <p>As novidades da comunidade MONTRA.</p>
-    </div>
+<!-- VÍDEOS -->
+<section id="videos" class="pagina"><div class="conteudo">
+ <div class="hero"><small>MONTRA VÍDEOS</small><h1>Vídeos da comunidade</h1><p>Histórias, criatividade, negócios e talento.</p></div>
+ <div class="card"><h3>Publicar vídeo</h3><input type="file" id="ficheiroVideo" accept="video/*"><button class="primary" onclick="publicarVideo()">PUBLICAR VÍDEO</button><p class="muted">Demonstração local: o vídeo fica disponível nesta sessão do dispositivo.</p></div>
+ <div id="listaVideos"></div>
+</div></section>
 
-    <div class="card">
-      <div class="profile-head">
-        <div class="avatar" id="avatarPublicar">M</div>
-        <strong id="nomePublicar">Criar publicação</strong>
-      </div>
-
-      <textarea id="publicacao" rows="3"
-        placeholder="O que estás a pensar?"></textarea>
-
-      <div class="section-title">
-        <span class="muted">Partilha uma ideia com a comunidade.</span>
-        <button class="primary" onclick="publicar()">PUBLICAR</button>
-      </div>
-    </div>
-
-    <div class="section-title">
-      <h2>Publicações</h2>
-      <button class="link-button" onclick="mostrarPagina('explorar')">
-        Explorar
-      </button>
-    </div>
-
-    <div id="listaPublicacoes"></div>
+<!-- MENSAGEM -->
+<section id="mensagem" class="pagina"><div class="conteudo">
+ <div class="hero"><small>COMUNICAÇÃO MONTRA</small><h1>Mensagem.</h1><p>Conversa com os membros da comunidade.</p></div>
+ <div class="chat-layout">
+  <div class="card"><h3>Conversas</h3><button class="secondary" onclick="criarGrupo()">＋ Criar grupo</button><div id="listaGrupos"></div><input id="pesquisaMembro" placeholder="Pesquisar membros..." oninput="filtrarMembros(this.value)"><div id="membros"></div></div>
+  <div class="card chat-area">
+   <div class="profile-head"><div class="avatar" id="avatarConversa">M</div><div><h3 id="nomeConversa">Mensagem</h3><small id="estadoConversa" class="muted">Escolhe um membro</small></div></div>
+   <hr><div id="conversa"><p class="muted">Seleciona um membro para iniciar uma conversa.</p></div>
+   <div class="chat-input">
+    <textarea id="textoMensagem" rows="2" placeholder="Escreve uma mensagem..." onkeydown="atalhoEnviar(event)"></textarea>
+    <div class="emoji-row"><button type="button" onclick="inserirEmoji('textoMensagem','😊')">😊</button><button type="button" onclick="inserirEmoji('textoMensagem','❤️')">❤️</button><button type="button" onclick="inserirEmoji('textoMensagem','😂')">😂</button><button type="button" onclick="inserirEmoji('textoMensagem','👍')">👍</button><button type="button" onclick="inserirEmoji('textoMensagem','🔥')">🔥</button></div>
+    <button class="primary" onclick="enviarMensagem()">ENVIAR</button>
+    <button class="secondary" id="botaoAudio" onclick="gravarAudio()">🎤 ÁUDIO</button>
+    <button class="secondary" onclick="document.getElementById('ficheiroAudio').click()">📎 ANEXAR ÁUDIO</button>
+    <input type="file" id="ficheiroAudio" accept="audio/*" hidden onchange="enviarFicheiroAudio(this)">
+    <small id="estadoAudio" class="muted"></small><p class="muted">✓ enviada ao protótipo • ✓✓ enviada • ✓✓ verde visualizada. Os estados reais dependem da ligação online.</p>
+   </div>
   </div>
-</section>
+ </div>
+</div></section>
 
-<!-- 4. EXPLORAR -->
+<!-- MERCADO -->
+<section id="mercado" class="pagina"><div class="conteudo">
+ <div class="hero"><small>MERCADO DIGITAL</small><h1>Mercado MONTRA</h1><p>Produtos, serviços e negócios num só lugar.</p></div>
+ <div class="card"><h3>Publicar produto ou serviço</h3>
+  <input id="produtoNome" placeholder="Nome do produto ou serviço">
+  <select id="produtoCategoria"><option>Produtos</option><option>Serviços</option><option>Tecnologia</option><option>Moda</option><option>Alimentação</option><option>Outros</option></select>
+  <input id="produtoPreco" type="number" min="0" placeholder="Preço em Kz">
+  <textarea id="produtoDescricao" rows="2" placeholder="Descrição do produto ou serviço"></textarea>
+  <label for="produtoImagem">Imagem do produto</label><input id="produtoImagem" type="file" accept="image/*">
+  <label for="produtoLocal">Local onde encontrar o produto</label><input id="produtoLocal" placeholder="Ex.: Restinga, Lobito — referência ou endereço">
+  <button class="primary" onclick="adicionarProduto()">PUBLICAR NO MERCADO</button>
+ </div>
+ <h2>Descobrir no Mercado</h2><input id="pesquisaMercado" placeholder="Pesquisar no Mercado..." oninput="mostrarProdutos(this.value)">
+ <div class="product-grid" id="produtos"></div>
+</div></section>
 
-<section id="explorar" class="pagina">
-  <div class="conteudo">
-    <div class="hero">
-      <small>DESCOBERTA</small>
-      <h1>Explorar MONTRA</h1>
-      <p>Encontra membros, negócios e oportunidades.</p>
-    </div>
-
-    <input id="pesquisaExplorar"
-      placeholder="Pesquisar pessoas, produtos ou serviços..."
-      oninput="pesquisarTudo(this.value)">
-
-    <div class="card">
-      <h3>Membros</h3>
-      <div id="resultadosMembros"></div>
-    </div>
-
-    <div class="card">
-      <h3>Produtos e serviços</h3>
-      <div id="resultadosProdutos"></div>
-    </div>
-
-    <div class="card">
-      <h3>Atalhos</h3>
-      <button class="secondary" onclick="mostrarPagina('mercado')">Abrir Mercado</button>
-      <button class="secondary" onclick="mostrarPagina('videos')">Ver vídeos</button>
-      <button class="secondary" onclick="mostrarPagina('mensagem')">Abrir Mensagem</button>
-    </div>
+<!-- PERFIL -->
+<section id="meuperfil" class="pagina"><div class="conteudo">
+ <div class="hero"><small>MINHA CONTA</small><h1>Meu perfil</h1><p>Gere a tua presença na MONTRA.</p></div>
+ <div class="card"><div class="profile-head"><div class="avatar" id="avatarPerfil">M</div><div><h2 id="perfilNome">Membro MONTRA</h2><p id="perfilTipo" class="muted">Conta Normal</p></div></div><hr><p id="perfilEmail"></p>
+  <div id="camposPerfilNormal">
+   <label for="perfilIdade">Idade</label><input id="perfilIdade" type="number" min="13" max="120" placeholder="Idade">
+   <label for="perfilSexo">Sexo</label><select id="perfilSexo"><option value="">Prefiro não indicar</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select>
+   <label for="perfilEstadoCivil">Estado civil</label><select id="perfilEstadoCivil"><option value="">Prefiro não indicar</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>Outro</option></select>
+   <label for="perfilTelefone">Número de telefone</label><input id="perfilTelefone" type="tel" placeholder="+244 9XX XXX XXX">
+   <label for="perfilMorada">Morada actual</label><input id="perfilMorada" placeholder="Bairro, município, província">
   </div>
-</section>
-
-<!-- 5. VÍDEOS -->
-
-<section id="videos" class="pagina">
-  <div class="conteudo">
-    <div class="hero">
-      <small>MONTRA VÍDEOS</small>
-      <h1>Vídeos da comunidade</h1>
-      <p>Histórias, criatividade, negócios e talento.</p>
-    </div>
-
-    <div class="card">
-      <h3>Publicar vídeo</h3>
-      <input type="file" id="ficheiroVideo" accept="video/*">
-      <button class="primary" onclick="publicarVideo()">PUBLICAR VÍDEO</button>
-      <p class="muted">Os vídeos desta demonstração são carregados apenas neste dispositivo.</p>
-    </div>
-
-    <div id="listaVideos"></div>
+  <div id="camposPerfilEmpresa" class="hidden">
+   <label for="perfilTelefoneEmpresa1">Telefone da empresa — principal</label><input id="perfilTelefoneEmpresa1" type="tel" placeholder="+244 9XX XXX XXX">
+   <label for="perfilTelefoneEmpresa2">Telefone da empresa — secundário (opcional)</label><input id="perfilTelefoneEmpresa2" type="tel" placeholder="+244 9XX XXX XXX">
+   <label for="perfilLocalEmpresa">Localização da empresa</label><input id="perfilLocalEmpresa" placeholder="Endereço, bairro, município">
   </div>
-</section>
+  <label for="perfilFoto">Foto de perfil</label><input id="perfilFoto" type="file" accept="image/*" onchange="preverFotoPerfil(this)">
+  <label for="sobreMim">Sobre mim / Sobre a empresa</label><textarea id="sobreMim" rows="4" placeholder="Escreve uma descrição..."></textarea>
+  <p class="muted">Os dados do perfil são opcionais e, nesta demonstração, ficam guardados apenas neste dispositivo. Evita publicar morada residencial ou contactos pessoais se não quiseres que outros membros os vejam.</p>
+  <button class="primary" onclick="guardarPerfil()">GUARDAR PERFIL</button>
+ </div>
+ <div class="card"><h3>Atalhos da minha conta</h3><button class="secondary" onclick="mostrarPagina('feed')">As minhas publicações</button> <button class="secondary" onclick="mostrarPagina('mercado')">Mercado</button> <button class="secondary" onclick="mostrarPagina('notificacoes')">Notificações</button> <button class="secondary" onclick="mostrarPagina('definicoes')">Definições</button></div>
+ <button class="danger" onclick="sair()">TERMINAR SESSÃO</button>
+</div></section>
 
-<!-- 6. MENSAGEM -->
+<!-- NOTIFICAÇÕES -->
+<section id="notificacoes" class="pagina"><div class="conteudo"><div class="hero"><small>ATUALIZAÇÕES</small><h1>Notificações</h1><p>Acompanha as novidades da MONTRA.</p></div><div class="card" id="listaNotificacoes"><p>Bem-vindo à MONTRA!</p><p class="muted">As notificações da tua conta aparecerão aqui.</p></div><button class="secondary" onclick="mostrarPagina('feed')">Voltar ao Início</button></div></section>
 
-<section id="mensagem" class="pagina">
-  <div class="conteudo">
-    <div class="hero">
-      <small>COMUNICAÇÃO MONTRA</small>
-      <h1>Mensagem.</h1>
-      <p>Conversa com os membros da comunidade.</p>
-    </div>
-
-    <div class="chat-layout">
-      <div class="card">
-        <h3>Conversas</h3>
-        <input id="pesquisaMembro"
-          placeholder="Pesquisar membros..."
-          oninput="filtrarMembros(this.value)">
-        <div id="membros"></div>
-      </div>
-
-      <div class="card chat-area">
-        <div class="profile-head">
-          <div class="avatar" id="avatarConversa">M</div>
-          <div>
-            <h3 id="nomeConversa">Mensagem</h3>
-            <small id="estadoConversa" class="muted">Escolhe um membro</small>
-          </div>
-        </div>
-
-        <hr>
-
-        <div id="conversa">
-          <p class="muted">Seleciona um membro para iniciar uma conversa.</p>
-        </div>
-
-        <div class="chat-input">
-          <textarea id="textoMensagem" rows="2"
-            placeholder="Escreve uma mensagem..."
-            onkeydown="atalhoEnviar(event)"></textarea>
-
-          <button class="primary" onclick="enviarMensagem()">ENVIAR</button>
-
-          <button class="secondary" id="botaoAudio" onclick="gravarAudio()">
-            🎤 ÁUDIO
-          </button>
-
-          <button class="secondary"
-            onclick="document.getElementById('ficheiroAudio').click()">
-            📎 ANEXAR ÁUDIO
-          </button>
-
-          <input type="file" id="ficheiroAudio" accept="audio/*"
-            hidden onchange="enviarFicheiroAudio(this)">
-
-          <small id="estadoAudio" class="muted"></small>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. MERCADO -->
-
-<section id="mercado" class="pagina">
-  <div class="conteudo">
-    <div class="hero">
-      <small>MERCADO DIGITAL</small>
-      <h1>Mercado MONTRA</h1>
-      <p>Produtos, serviços e negócios num só lugar.</p>
-    </div>
-
-    <div class="card">
-      <h3>Publicar produto ou serviço</h3>
-
-      <input id="produtoNome" placeholder="Nome do produto ou serviço">
-
-      <select id="produtoCategoria">
-        <option value="Produtos">Produtos</option>
-        <option value="Serviços">Serviços</option>
-        <option value="Tecnologia">Tecnologia</option>
-        <option value="Moda">Moda</option>
-        <option value="Alimentação">Alimentação</option>
-        <option value="Outros">Outros</option>
-      </select>
-
-      <input id="produtoPreco" type="number" min="0" placeholder="Preço em Kz">
-
-      <textarea id="produtoDescricao" rows="2"
-        placeholder="Descrição do produto ou serviço"></textarea>
-
-      <button class="primary" onclick="adicionarProduto()">
-        PUBLICAR NO MERCADO
-      </button>
-    </div>
-
-    <h2>Descobrir no Mercado</h2>
-    <input id="pesquisaMercado" placeholder="Pesquisar no Mercado..."
-      oninput="mostrarProdutos(this.value)">
-
-    <div class="product-grid" id="produtos"></div>
-  </div>
-</section>
-
-<!-- 8. PERFIL -->
-
-<section id="meuperfil" class="pagina">
-  <div class="conteudo">
-    <div class="hero">
-      <small>MINHA CONTA</small>
-      <h1>Meu perfil</h1>
-      <p>Gere a tua presença na MONTRA.</p>
-    </div>
-
-    <div class="card">
-      <div class="profile-head">
-        <div class="avatar" id="avatarPerfil">M</div>
-        <div>
-          <h2 id="perfilNome">Membro MONTRA</h2>
-          <p id="perfilTipo" class="muted">Conta Normal</p>
-        </div>
-      </div>
-
-      <hr>
-
-      <p id="perfilEmail"></p>
-
-      <label>Sobre mim</label>
-      <textarea id="sobreMim" rows="4"
-        placeholder="Escreve uma descrição sobre ti..."></textarea>
-
-      <button class="primary" onclick="guardarPerfil()">GUARDAR PERFIL</button>
-    </div>
-
-    <div class="card">
-      <h3>Atalhos da minha conta</h3>
-      <button class="secondary" onclick="mostrarPagina('feed')">As minhas publicações</button>
-      <button class="secondary" onclick="mostrarPagina('mercado')">Mercado</button>
-      <button class="secondary" onclick="mostrarPagina('notificacoes')">Notificações</button>
-      <button class="secondary" onclick="mostrarPagina('definicoes')">Definições</button>
-    </div>
-
-    <button class="danger" onclick="sair()">TERMINAR SESSÃO</button>
-  </div>
-</section>
-
-<!-- 9. NOTIFICAÇÕES -->
-
-<section id="notificacoes" class="pagina">
-  <div class="conteudo">
-    <div class="hero">
-      <small>ATUALIZAÇÕES</small>
-      <h1>Notificações</h1>
-      <p>Acompanha as novidades da MONTRA.</p>
-    </div>
-
-    <div class="card">
-      <p>Bem-vindo à MONTRA!</p>
-      <p class="muted">Este espaço apresentará notificações da tua conta quando o sistema estiver ligado ao servidor.</p>
-    </div>
-
-    <button class="secondary" onclick="mostrarPagina('feed')">Voltar ao Início</button>
-  </div>
-</section>
-
-<!-- 10. DEFINIÇÕES -->
-
-<section id="definicoes" class="pagina">
-  <div class="conteudo">
-    <div class="hero">
-      <small>CONFIGURAÇÃO</small>
-      <h1>Definições</h1>
-      <p>Opções da tua experiência MONTRA.</p>
-    </div>
-
-    <div class="card">
-      <h3>Conta</h3>
-      <p class="muted">Tipo de conta e informações do perfil.</p>
-      <button class="secondary" onclick="mostrarPagina('meuperfil')">Editar perfil</button>
-    </div>
-
-    <div class="card">
-      <h3>Privacidade e segurança</h3>
-      <p class="muted">As definições de segurança e privacidade serão integradas com o sistema de contas real.</p>
-    </div>
-
-    <div class="card">
-      <h3>Sobre a MONTRA</h3>
-      <p>MONTRA — Uma montra. Milhares de possibilidades.</p>
-      <p class="muted">NUNDAGEM • ANGOLA</p>
-    </div>
-
-    <button class="secondary" onclick="mostrarPagina('meuperfil')">Voltar ao perfil</button>
-  </div>
-</section>
-
-<!-- NAVEGAÇÃO PRINCIPAL -->
+<!-- DEFINIÇÕES -->
+<section id="definicoes" class="pagina"><div class="conteudo"><div class="hero"><small>CONFIGURAÇÃO</small><h1>Definições</h1><p>Opções da tua experiência MONTRA.</p></div>
+ <div class="card"><h3>Conta</h3><p class="muted">Tipo de conta e informações do perfil.</p><button class="secondary" onclick="mostrarPagina('meuperfil')">Editar perfil</button></div>
+ <div class="card"><h3>Privacidade e segurança</h3><p class="muted">As definições avançadas serão integradas com o sistema de contas real.</p></div>
+ <div class="card"><h3>Sobre a MONTRA</h3><p>MONTRA — Uma montra. Milhares de possibilidades.</p><p class="muted">NUNDAGEM • ANGOLA</p></div>
+ <button class="secondary" onclick="mostrarPagina('meuperfil')">Voltar ao perfil</button>
+</div></section>
 
 <nav class="bottom-nav" id="navegacao">
-  <button data-page="feed" onclick="mostrarPagina('feed',this)">
-    <span class="nav-icon">⌂</span>Início
-  </button>
-
-  <button data-page="explorar" onclick="mostrarPagina('explorar',this)">
-    <span class="nav-icon">⌕</span>Explorar
-  </button>
-
-  <button data-page="videos" onclick="mostrarPagina('videos',this)">
-    <span class="nav-icon">▶</span>Vídeos
-  </button>
-
-  <button data-page="mensagem" onclick="mostrarPagina('mensagem',this)">
-    <span class="nav-icon">✉</span>Mensagem
-  </button>
-
-  <button data-page="mercado" onclick="mostrarPagina('mercado',this)">
-    <span class="nav-icon">▣</span>Mercado
-  </button>
-
-  <button data-page="meuperfil" onclick="mostrarPagina('meuperfil',this)">
-    <span class="nav-icon">●</span>Perfil
-  </button>
+ <button data-page="feed" onclick="mostrarPagina('feed',this)"><span class="nav-icon">⌂</span>Início</button>
+ <button data-page="explorar" onclick="mostrarPagina('explorar',this)"><span class="nav-icon">⌕</span>Explorar</button>
+ <button data-page="videos" onclick="mostrarPagina('videos',this)"><span class="nav-icon">▶</span>Vídeos</button>
+ <button data-page="mensagem" onclick="mostrarPagina('mensagem',this)"><span class="nav-icon">✉</span>Mensagem</button>
+ <button data-page="mercado" onclick="mostrarPagina('mercado',this)"><span class="nav-icon">▣</span>Mercado</button>
+ <button data-page="meuperfil" onclick="mostrarPagina('meuperfil',this)"><span class="nav-icon">●</span>Perfil</button>
 </nav>
 
 <script>
-/* ======================================
-   1. DADOS E ESTADO DA MONTRA
-====================================== */
-
-let membro = null;
-let conversaAtual = "";
-let mensagens = {};
-let publicacoes = [];
-let produtos = [];
-let gravador = null;
-let streamAudio = null;
-let gravacaoEmCurso = false;
-let destinoGravacao = "";
-
-const membrosMontra = [
-  {nome:"Equipa MONTRA",online:true,tipo:"Empresarial"},
-  {nome:"Membro 01",online:true,tipo:"Normal"},
-  {nome:"Membro 02",online:false,tipo:"Empreendedor"},
-  {nome:"Membro 03",online:true,tipo:"Normal"},
-  {nome:"Membro 04",online:false,tipo:"Empresarial"}
+/* MONTRA — protótipo de navegação local */
+let membro=null, conversaAtual="", mensagens={}, publicacoes=[], produtos=[], videos=[], grupos=[];
+let gravador=null, streamAudio=null, gravacaoEmCurso=false;
+const paginasPrivadas=["feed","explorar","videos","mensagem","mercado","meuperfil","notificacoes","definicoes"];
+const membrosMontra=[
+ {nome:"Equipa MONTRA",online:true,tipo:"Empresarial"},
+ {nome:"Membro 01",online:true,tipo:"Normal"},
+ {nome:"Membro 02",online:false,tipo:"Empreendedor"},
+ {nome:"Membro 03",online:true,tipo:"Normal"},
+ {nome:"Membro 04",online:false,tipo:"Empresarial"}
 ];
-
-const paginasPrivadas = [
-  "feed","explorar","videos","mensagem",
-  "mercado","meuperfil","notificacoes","definicoes"
-];
-
-function guardarLocal(chave,dados) {
-  try {
-    localStorage.setItem(chave,JSON.stringify(dados));
-  } catch(e) {
-    console.warn("Não foi possível guardar os dados.",e);
-  }
-}
-
-function lerLocal(chave,valorPadrao) {
-  try {
-    const dados=localStorage.getItem(chave);
-    return dados ? JSON.parse(dados) : valorPadrao;
-  } catch(e) {
-    return valorPadrao;
-  }
-}
-
-/* ======================================
-   2. NAVEGAÇÃO GERAL
-====================================== */
-
-function mostrarPagina(id,botao) {
-  const pagina=document.getElementById(id);
-  if(!pagina) {
-    console.warn("Página não encontrada:",id);
-    return;
-  }
-
-  if(paginasPrivadas.includes(id) && !membro) {
-    mostrarPagina("registo");
-    return;
-  }
-
-  document.querySelectorAll(".pagina")
-    .forEach(p=>p.classList.remove("ativa"));
-
-  pagina.classList.add("ativa");
-
-  const autenticado=!!membro;
-  document.getElementById("navegacao")
-    .classList.toggle("visivel",autenticado);
-
-  document.getElementById("cabecalho")
-    .classList.toggle("hidden",!autenticado);
-
-  document.querySelectorAll(".bottom-nav button")
-    .forEach(b=>b.classList.remove("active"));
-
-  const botaoAtivo=botao ||
-    document.querySelector('.bottom-nav button[data-page="'+id+'"]');
-
-  if(botaoAtivo) botaoAtivo.classList.add("active");
-
-  window.scro
+function guardarLocal(chave,dados){try{localStorage.setItem(chave,JSON.stringify(dados)
